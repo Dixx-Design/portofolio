@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Desain Grafis &amp; Web — Imam Mawardi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #060911;
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Progress Bar Atas */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #38bdf8);
+      background-size: 200% 100%;
+      animation: gradientFlow 3s linear infinite;
+      z-index: 200;
+      transition: width 0.1s ease-out;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Navigasi Top Bar Minimalis */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Indikator Titik Halaman (Floating Side Dots) */
+    .side-dots {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 90;
+    }
+
+    .side-dots a {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .side-dots a:hover, .side-dots a.active {
+      background: var(--accent);
+      transform: scale(1.35);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+
+    /* Struktur Halaman Presentasi */
+    .page-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+      padding: 36px 16px 60px;
+    }
+
+    .slide {
+      width: 297mm;
+      height: 210mm;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 44px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      /* Animasi Scroll Reveal untuk Slide 2-7 */
+      opacity: 0;
+      transform: translateY(32px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.3s ease;
+    }
+
+    .slide.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    /* Pola Grid Halus di Latar Belakang Slide */
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 1. Ambient Roaming Glow (Cahaya Mengalir Otomatis Berpindah-Pindah Pelan) */
+    @keyframes roamAmbient {
+      0% {
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.85;
+      }
+      33% {
+        transform: translate(-340px, 160px) scale(1.18);
+        opacity: 1;
+      }
+      66% {
+        transform: translate(-180px, 340px) scale(0.95);
+        opacity: 0.75;
+      }
+      100% {
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.85;
+      }
+    }
+
+    .ambient-glow {
+      position: absolute;
+      top: -110px;
+      right: -110px;
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(129, 140, 248, 0.09) 45%, transparent 72%);
+      pointer-events: none;
+      animation: roamAmbient 16s ease-in-out infinite;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    /* 2. Interactive Cursor Spotlight (Cahaya Mengikuti Kursor) */
+    .cursor-spotlight {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(129, 140, 248, 0.06) 40%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      left: 50%;
+      top: 50%;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      z-index: 0;
+      will-change: left, top;
+    }
+
+    .slide:hover .cursor-spotlight {
+      opacity: 1;
+    }
+
+    .slide-header, .cover-grid, .grid-2, .grid-project, .slide-footer, .reveal-item {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Keyframes Hero Entrance (Langsung Jalan saat Halaman Dibuka) */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroOrbFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.45; }
+    }
+
+    .hero-anim-1 { opacity: 0; animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards; }
+    .hero-anim-2 { opacity: 0; animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards; }
+    .hero-anim-3 { opacity: 0; animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; }
+    .hero-anim-4 { opacity: 0; animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards; }
+    .hero-anim-5 { opacity: 0; animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards; }
+
+    /* Staggered Entrance untuk Slide 2-7 */
+    .slide .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide.visible .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.visible .delay-1 { transition-delay: 0.1s; }
+    .slide.visible .delay-2 { transition-delay: 0.22s; }
+    .slide.visible .delay-3 { transition-delay: 0.34s; }
+    .slide.visible .delay-4 { transition-delay: 0.46s; }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulseDot 2s infinite;
+    }
+
+    .page-num {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Cover Slide Layout dengan Kartu Highlight di Kanan */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 32px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .cover-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cover-title {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 12px 0 14px;
+    }
+
+    .cover-title span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #38bdf8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+
+    .typing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      width: fit-content;
+      margin-bottom: 16px;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      background: var(--accent);
+      animation: pulseDot 0.9s infinite;
+    }
+
+    .cover-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 22px;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      background: rgba(30, 41, 59, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      padding: 15px 20px;
+      border-radius: 10px;
+      width: fit-content;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cover-meta:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .meta-item small {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .meta-item strong {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    /* Kartu Visual Melayang di Kanan Cover */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .floating-stat-card {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      animation: heroOrbFloat 5s ease-in-out infinite;
+    }
+
+    .floating-stat-card:nth-child(2) {
+      animation-delay: 1.2s;
+    }
+
+    .floating-stat-card:nth-child(3) {
+      animation-delay: 2.4s;
+    }
+
+    .floating-stat-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 18px 38px rgba(56, 189, 248, 0.22);
+    }
+
+    .floating-stat-card .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .floating-stat-card .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .grid-project {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 32px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .skill-list li {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .skill-list li:hover {
+      transform: translateX(4px);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .skill-list li strong {
+      display: block;
+      color: var(--accent);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    /* Project Info */
+    .project-info h2 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .project-info p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .spec-box {
+      background: rgba(30, 41, 59, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 13px;
+    }
+
+    .spec-box div {
+      margin-bottom: 8px;
+    }
+
+    .spec-box div:last-child {
+      margin-bottom: 0;
+    }
+
+    .spec-box span {
+      color: var(--text-muted);
+      display: inline-block;
+      width: 85px;
+    }
+
+    /* Bingkai Gambar 4:5 Presisi + 3D Tilt & Zoom Badge */
+    .slots-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      height: 100%;
+      max-height: 440px;
+    }
+
+    .image-frame {
+      aspect-ratio: 4 / 5;
+      height: 430px;
+      width: auto;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      cursor: zoom-in;
+      position: relative;
+      transition: transform 0.25s ease-out,
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+    }
+
+    .image-frame::after {
+      content: "Klik untuk Perbesar";
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(2, 6, 23, 0.82);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .image-frame:hover {
+      border-color: var(--accent);
+      box-shadow: 0 18px 36px rgba(56, 189, 248, 0.22);
+    }
+
+    .image-frame:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .image-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Browser Mockup Frame untuk Web + Efek Hover */
+    .browser-mockup {
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-height: 440px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+    }
+
+    .browser-mockup:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(56, 189, 248, 0.2);
+    }
+
+    .browser-bar {
+      background: #0f172a;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .browser-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .browser-dots span:nth-child(1) { background: #ef4444; }
+    .browser-dots span:nth-child(2) { background: #f59e0b; }
+    .browser-dots span:nth-child(3) { background: #10b981; }
+
+    .browser-url {
+      background: #1e293b;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      flex: 1;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .browser-url:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .browser-screen {
+      flex: 1;
+      background: #0b1120;
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .browser-screen::after {
+      content: "Klik untuk Layar Penuh";
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(2, 6, 23, 0.82);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .browser-screen:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .browser-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .browser-screen:hover img {
+      transform: scale(1.02);
+    }
+
+    /* Lightbox Preview Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      cursor: zoom-out;
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      transform: scale(0.94);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lightbox.active img {
+      transform: scale(1);
+    }
+
+    /* Responsif Layar HP/Tablet */
+    @media (max-width: 1150px) {
+      .nav-links, .side-dots {
+        display: none;
+      }
+      .slide {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding: 28px 22px;
+      }
+      .cover-grid, .grid-2, .grid-project {
+        grid-template-columns: 1fr;
+      }
+      .slots-row {
+        flex-wrap: wrap;
+        max-height: none;
+      }
+      .image-frame {
+        height: auto;
+        width: 100%;
+        max-width: 340px;
+      }
+      .browser-mockup {
+        height: 320px;
+      }
+      .cover-title {
+        font-size: 34px;
+      }
+    }
+
+    /* Mode Print / Simpan PDF */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+      body {
+        background: var(--bg-dark);
+      }
+      .top-nav, .scroll-progress, .lightbox, .side-dots, .cursor-spotlight, .image-frame::after, .browser-screen::after {
+        display: none !important;
+      }
+      .page-wrapper {
+        padding: 0;
+        gap: 0;
+      }
+      .slide, .slide .reveal-item, .hero-anim-1, .hero-anim-2, .hero-anim-3, .hero-anim-4, .hero-anim-5, .floating-stat-card, .ambient-glow {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+      .slide {
+        width: 297mm;
+        height: 210mm;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigasi Titik Samping -->
+  <div class="side-dots" id="sideDots">
+    <a href="#cover" class="active" title="01. Beranda"></a>
+    <a href="#keahlian" title="02. Keahlian"></a>
+    <a href="#desain-1" title="03. Desain CSR"></a>
+    <a href="#desain-2" title="04. Poster Event"></a>
+    <a href="#web-1" title="05. suarakyat.id"></a>
+    <a href="#web-2" title="06. voktis.id"></a>
+    <a href="#web-3" title="07. Perspektif Rakyat"></a>
+  </div>
+
+  <nav class="top-nav">
+    <div class="nav-brand">Imam Mawardi <span>— Portfolio</span></div>
+    <div class="nav-links">
+      <a href="#cover">Beranda</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#desain-1">Desain</a>
+      <a href="#web-1">Website</a>
+    </div>
+    <button class="btn-download" onclick="window.print()">Simpan / Cetak PDF</button>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- HALAMAN 1: COVER -->
+    <section class="slide visible" id="cover">
+      <div class="ambient-glow"></div>
+      <div class="cursor-spotlight"></div>
+
+      <div class="slide-header">
+        <span class="tag"><span class="status-dot"></span> Open for Work &amp; Collaboration</span>
+        <span class="page-num">01 / 07</span>
+      </div>
+
+      <div class="cover-grid">
+        <div class="cover-content">
+          <p class="hero-anim-1" style="color: var(--accent); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; font-size: 13px;">
+            Imam Mawardi — Yogyakarta
+          </p>
+          <h1 class="cover-title hero-anim-2">
+            Desain Grafis &amp; <span>Web Development</span>
+          </h1>
+          <div class="typing-badge hero-anim-3">
+            <span>Fokus:</span>
+            <strong id="typingText" style="color: var(--accent);">Visual Branding &amp; Poster</strong>
+            <span class="typing-cursor"></span>
+          </div>
+          <p class="cover-desc hero-anim-4">
+            Kumpulan karya pilihan di bidang desain komunikasi visual, materi promosi cetak maupun digital, serta pengembangan antarmuka website modern yang rapi dan responsif.
+          </p>
+          <div class="cover-meta hero-anim-5">
+            <div class="meta-item">
+              <small>Email</small>
+              <strong>alqomar052@gmail.com</strong>
+            </div>
+            <div class="meta-item">
+              <small>Domisili</small>
+              <strong>Yogyakarta, DIY</strong>
+            </div>
+            <div class="meta-item">
+              <small>Fokus</small>
+              <strong>Graphic Design &amp; Web Layout</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Highlight Melayang di Kanan Cover -->
+        <div class="hero-visual hero-anim-5">
+          <div class="floating-stat-card">
+            <div class="stat-num">4+ Proyek Desain</div>
+            <div class="stat-label">Infografis CSR, Poster Edukasi &amp; Materi Promosi</div>
+          </div>
+          <div class="floating-stat-card">
+            <div class="stat-num">3+ Portal Web</div>
+            <div class="stat-label">WordPress, Blogger, Custom HTML/CSS &amp; SEO</div>
+          </div>
+          <div class="floating-stat-card">
+            <div class="stat-num">CorelDRAW &amp; Web</div>
+            <div class="stat-label">Presisi Cetak Skala Besar &amp; UI Responsif</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Imam Mawardi — Portfolio 2026</span>
+        <span>Scroll ke bawah untuk melihat karya ↓</span>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: PROFIL & KEAHLIAN -->
+    <section class="slide" id="keahlian">
+      <div class="ambient-glow"></div>
+      <div class="cursor-spotlight"></div>
+
+      <div class="slide-header">
+        <span class="tag">Profil &amp; Keahlian</span>
+        <span class="page-num">02 / 07</span>
+      </div>
+
+      <div class="reveal-item delay-1" style="margin-bottom: 20px;">
+        <h2 style="font-size: 28px; margin-bottom: 6px;">Fokus Keahlian &amp; Perangkat Kerja</h2>
+        <p style="color: var(--text-muted); font-size: 14px;">
+          Terbiasa mengerjakan proyek lepas secara mandiri maupun tim dengan alur kerja yang terstruktur, teliti pada detail visual, dan tepat waktu.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal-item delay-2">
+          <div>
+            <span class="tag" style="margin-bottom: 12px;">Bidang Utama</span>
+            <h3>Desain Grafis &amp; Visual Promosi</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">
+              Menggarap kebutuhan materi promosi cetak maupun digital dengan memperhatikan hierarki informasi dan keterbacaan audiens.
+            </p>
+          </div>
+          <ul class="skill-list">
+            <li>
+              <strong>CorelDRAW</strong>
+              Layout cetak format besar, desain poster, katalog, logo, dan aset vektor.
+            </li>
+            <li>
+              <strong>Canva &amp; Photopea</strong>
+              Desain konten media sosial, carousel informatif, dan olah foto promosi.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card reveal-item delay-3">
+          <div>
+            <span class="tag" style="margin-bottom: 12px;">Nilai Tambah Teknis</span>
+            <h3>Pengembangan &amp; Tata Letak Website</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">
+              Membangun tampilan situs web yang bersih, cepat diakses, dan nyaman dilihat di layar desktop maupun ponsel.
+            </p>
+          </div>
+          <ul class="skill-list">
+            <li>
+              <strong>WordPress &amp; Elementor</strong>
+              Pengembangan portal berita, profil organisasi, dan halaman promosi digital.
+            </li>
+            <li>
+              <strong>Custom HTML, CSS &amp; Apps Script</strong>
+              Penyesuaian antarmuka responsif dan integrasi formulir web otomatis.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Imam Mawardi — Portfolio 2026</span>
+        <span>02 — Profil &amp; Keahlian</span>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: KARYA DESAIN 1 (J&T ANTAR INSPIRASI) -->
+    <section class="slide" id="desain-1">
+      <div class="ambient-glow"></div>
+      <div class="cursor-spotlight"></div>
+
+      <div class="slide-header">
+        <span class="tag">Studi Kasus Desain 01</span>
+        <span class="page-num">03 / 07</span>
+      </div>
+
+      <div class="grid-project">
+        <div class="project-info reveal-item delay-1">
+          <h2>Publikasi &amp; Infografis Program CSR</h2>
+          <p>
+            Perancangan materi publikasi digital untuk dokumentasi program sosial dan pendidikan. Fokus pada penyajian statistik capaian program agar mudah dipindai sekilas tanpa mengurangi kelengkapan informasi.
+          </p>
+          <div class="spec-box">
+            <div><span>Klien</span> <strong>J&amp;T Antar Inspirasi</strong></div>
+            <div><span>Output</span> <strong>Infografis &amp; Feed Publikasi</strong></div>
+            <div><span>Sorotan</span> <strong>Pelatihan Guru (42 SD) &amp; Revitalisasi Perpustakaan (600 Buku)</strong></div>
+          </div>
+        </div>
+
+        <div class="slots-row reveal-item delay-2">
+          <div class="image-frame tilt-card" onclick="openLightbox(this)">
+            <img src="img/desain-1.jpg" alt="Desain J&T Program Pelatihan Guru" />
+          </div>
+          <div class="image-frame tilt-card" onclick="openLightbox(this)">
+            <img src="img/desain-2.jpg" alt="Desain J&T Perpustakaan Ramah Anak" />
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Imam Mawardi — Portfolio 2026</span>
+        <span>03 — Desain Publikasi &amp; Infografis</span>
+      </div>
+    </section>
+
+    <!-- HALAMAN 4: KARYA DESAIN 2 (POSTER EDUKASI & EVENT) -->
+    <section class="slide" id="desain-2">
+      <div class="ambient-glow"></div>
+      <div class="cursor-spotlight"></div>
+
+      <div class="slide-header">
+        <span class="tag">Studi Kasus Desain 02</span>
+        <span class="page-num">04 / 07</span>
+      </div>
+
+      <div class="grid-project">
+        <div class="project-info reveal-item delay-1">
+          <h2>Poster Edukasi &amp; Promosi Acara</h2>
+          <p>
+            Eksplorasi tata letak poster untuk lembaga bimbingan belajar dan kegiatan publik. Mengutamakan kontras warna yang kuat dan penataan tipografi agar detail jadwal maupun informasi pendaftaran langsung menonjol.
+          </p>
+          <div class="spec-box">
+            <div><span>Proyek 1</span> <strong>Rumah Belajar Angkik DY</strong></div>
+            <div><span>Proyek 2</span> <strong>Semarak Lomba 17 Agustus</strong></div>
+            <div><span>Tools</span> <strong>CorelDRAW &amp; Canva</strong></div>
+          </div>
+        </div>
+
+        <div class="slots-row reveal-item delay-2">
+          <div class="image-frame tilt-card" onclick="openLightbox(this)">
+            <img src="img/desain-3.jpg" alt="Poster Rumah Belajar Angkik DY" />
+          </div>
+          <div class="image-frame tilt-card" onclick="openLightbox(this)">
+            <img src="img/desain-4.jpg" alt="Poster Semarak Lomba 17 Agustus" />
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Imam Mawardi — Portfolio 2026</span>
+        <span>04 — Desain Poster Edukasi &amp; Event</span>
+      </div>
+    </section>
+
+    <!-- HALAMAN 5: PROYEK WEB 1 -->
+    <section class="slide" id="web-1">
+      <div class="ambient-glow"></div>
+      <div class="cursor-spotlight"></div>
+
+      <div class="slide-header">
+        <span class="tag">Portofolio Web 01</span>
+        <span class="page-num">05 / 07</span>
+      </div>
+
+      <div class="grid-project">
+        <div class="project-info reveal-item delay-1">
+          <h2>Pengembangan Portal Berita &amp; Media</h2>
+          <p>
+            Perancangan dan pengelolaan tata letak portal berita daring yang ringan, mudah dinavigasi, serta responsif di berbagai ukuran layar perangkat pembaca.
+          </p>
+          <div class="spec-box">
+            <div><span>Website</span> <strong>suarakyat.id</strong></div>
+            <div><span>Platform</span> <strong>WordPress &amp; Custom CSS</strong></div>
+            <div><span>Fokus</span> <strong>UI Layout, Navigasi &amp; Optimasi</strong></div>
+          </div>
+        </div>
+
+        <div class="browser-mockup reveal-item delay-2">
+          <div class="browser-bar">
+            <div class="browser-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <a class="browser-url" href="https://suarakyat.id" target="_blank" rel="noopener">https://suarakyat.id</a>
+          </div>
+          <div class="browser-screen" onclick="openLightbox(this)">
+            <img src="img/web-1.jpg" alt="Screenshot Website suarakyat.id" />
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Imam Mawardi — Portfolio 2026</span>
+        <span>05 — Web Development (01)</span>
+      </div>
+    </section>
+
+    <!-- HALAMAN 6: PROYEK WEB 2 -->
+    <section class="slide" id="web-2">
+      <div class="ambient-glow"></div>
+      <div class="cursor-spotlight"></div>
+
+      <div class="slide-header">
+        <span class="tag">Portofolio Web 02</span>
+        <span class="page-num">06 / 07</span>
+      </div>
+
+      <div class="grid-project">
+        <div class="project-info reveal-item delay-1">
+          <h2>Portal Informasi &amp; Media Digital</h2>
+          <p>
+            Kustomisasi struktur halaman dan tata letak konten agar pembaca mendapatkan pengalaman akses informasi yang nyaman, cepat, dan terorganisir dengan rapi.
+          </p>
+          <div class="spec-box">
+            <div><span>Website</span> <strong>voktis.id</strong></div>
+            <div><span>Platform</span> <strong>WordPress, Elementor &amp; HTML/CSS</strong></div>
+            <div><span>Fokus</span> <strong>Kustomisasi Tampilan &amp; Struktur</strong></div>
+          </div>
+        </div>
+
+        <div class="browser-mockup reveal-item delay-2">
+          <div class="browser-bar">
+            <div class="browser-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <a class="browser-url" href="https://voktis.id" target="_blank" rel="noopener">https://voktis.id</a>
+          </div>
+          <div class="browser-screen" onclick="openLightbox(this)">
+            <img src="img/web-2.jpg" alt="Screenshot Website voktis.id" />
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Imam Mawardi — Portfolio 2026</span>
+        <span>06 — Web Development (02)</span>
+      </div>
+    </section>
+
+    <!-- HALAMAN 7: PROYEK WEB 3 + KONTAK -->
+    <section class="slide" id="web-3">
+      <div class="ambient-glow"></div>
+      <div class="cursor-spotlight"></div>
+
+      <div class="slide-header">
+        <span class="tag">Portofolio Web 03 &amp; Kontak</span>
+        <span class="page-num">07 / 07</span>
+      </div>
+
+      <div class="grid-project">
+        <div class="project-info reveal-item delay-1">
+          <h2>Portal Berita &amp; Opini Publik (Perspektif Rakyat)</h2>
+          <p>
+            Perancangan antarmuka portal berita dan rubrik opini daring berbasis Blogger dengan kustomisasi tata letak HTML/CSS agar struktur artikel, kategori rubrik, serta tampilan baca tetap ringan, bersih, dan responsif di berbagai perangkat.
+          </p>
+          <div class="spec-box" style="margin-bottom: 14px;">
+            <div><span>Proyek</span> <strong>Perspektif Rakyat (Media Daring)</strong></div>
+            <div><span>Stack</span> <strong>Blogger, Custom HTML/CSS &amp; JS</strong></div>
+            <div><span>Fokus</span> <strong>UI Layout Editorial, Tipografi Baca &amp; SEO</strong></div>
+          </div>
+          <div class="spec-box" style="border-color: rgba(56, 189, 248, 0.35);">
+            <strong style="color: var(--accent); display: block; margin-bottom: 4px;">Kontak Kerja Sama</strong>
+            <div style="font-size: 13px;">Email: alqomar052@gmail.com | Yogyakarta</div>
+          </div>
+        </div>
+
+        <div class="browser-mockup reveal-item delay-2">
+          <div class="browser-bar">
+            <div class="browser-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <a class="browser-url" href="https://perspektifrakyatidn.blogspot.com/" target="_blank" rel="noopener">https://perspektifrakyatidn.blogspot.com/</a>
+          </div>
+          <div class="browser-screen" onclick="openLightbox(this)">
+            <img src="img/web-3.jpg" alt="Screenshot Portal Perspektif Rakyat" />
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Terima kasih telah meninjau portofolio ini.</span>
+        <span>Imam Mawardi — Yogyakarta</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Lightbox Modal untuk Zoom Gambar -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Preview Karya" />
+  </div>
+
+  <script>
+    // 1. Efek Teks Ketik Bergantian (Typewriter) di Halaman Beranda
+    const roles = [
+      "Visual Branding & Poster",
+      "UI/UX & Web Development",
+      "Infografis & Konten Digital",
+      "WordPress & Custom HTML/CSS"
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById("typingText");
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if (!isDeleting) {
+        typingEl.textContent = current.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+      } else {
+        typingEl.textContent = current.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 40 : 75);
+    }
+    typeLoop();
+
+    // 2. Scroll Reveal & Indikator Titik Samping Aktif
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('#sideDots a');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          const id = entry.target.getAttribute('id');
+          dots.forEach((dot) => {
+            dot.classList.toggle('active', dot.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { threshold: 0.25 });
+
+    slides.forEach((slide) => {
+      observer.observe(slide);
+
+      // 3. Interactive Cursor Spotlight (Cahaya Mengikuti Kursor di dalam tiap Slide)
+      const spotlight = slide.querySelector('.cursor-spotlight');
+      if (spotlight) {
+        slide.addEventListener('mousemove', (e) => {
+          const rect = slide.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          spotlight.style.left = x + 'px';
+          spotlight.style.top = y + 'px';
+        });
+      }
+    });
+
+    // 4. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+    });
+
+    // 5. Efek 3D Tilt Interaktif saat kursor bergerak di atas kartu desain
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.025)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+    });
+
+    // 6. Lightbox Zoom saat gambar diklik
+    function openLightbox(container) {
+      const img = container.querySelector('img');
+      if (!img || !img.src) return;
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      lightboxImg.src = img.src;
+      lightbox.classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
